@@ -33,7 +33,7 @@ const social: Social = [
   },
   {
     name: "LeetCode",
-    icon: "code",
+    icon: "leetcode",
     link: "https://leetcode.com/u/Sahir2003",
     essential: true,
   },

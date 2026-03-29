@@ -49,7 +49,7 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `Sahir Box Portfolio`,
+  title: `Sahir's Portfolio`,
   description: `Frontend Software Engineer specializing in React.js, Next.js, and scalable web applications`,
   headline: <>Building scalable and modern web applications</>,
   featured: {

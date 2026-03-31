@@ -1,6 +1,6 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
-import { Projects } from "@/components/work/Projects";
+import { WorkProjects } from "@/components/work/WorkProjects";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -31,7 +31,7 @@ export default function Work() {
       <Heading marginBottom="l" variant="heading-strong-xl" align="center">
         {work.title}
       </Heading>
-      <Projects />
+      <WorkProjects />
     </Column>
   );
 }

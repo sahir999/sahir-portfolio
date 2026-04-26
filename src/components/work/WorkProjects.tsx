@@ -16,7 +16,7 @@ const projects: Project[] = [
     id: "gecko",
     slug: "gecko",
     title: "Gecko — AI Recruitment Agent Platform",
-    duration: "2024 - Present",
+    duration: "2025",
     summary: "AI recruitment platform automating phone interviews for 500+ candidates monthly, reducing screening time by 60%.",
     technologies: ["React.js", "Next.js", "TypeScript", "Zustand", "TanStack Query", "REST APIs"],
   },
@@ -24,7 +24,7 @@ const projects: Project[] = [
     id: "ipi",
     slug: "ipi-singapore",
     title: "IPI Singapore — Innovation Partner for Impact",
-    duration: "2024",
+    duration: "2026",
     summary: "Dynamic enterprise website built with Next.js and Drupal CMS for scalable content and SEO-first delivery.",
     technologies: ["Next.js", "Drupal CMS", "TypeScript", "TanStack Query", "Zustand"],
   },
@@ -61,14 +61,14 @@ export function WorkProjects() {
                 <Heading variant="heading-strong-m" wrap="balance">
                   {project.title}
                 </Heading>
-                <Badge>{project.duration}</Badge>
+                <Badge effect={false}>{project.duration}</Badge>
               </Flex>
               <Text variant="body-default-s" onBackground="neutral-weak" wrap="balance">
                 {project.summary}
               </Text>
               <Flex gap="8" wrap>
                 {project.technologies.map((tech) => (
-                  <Badge key={tech}>{tech}</Badge>
+                  <Badge key={tech} effect={false}>{tech}</Badge>
                 ))}
               </Flex>
             </Card>

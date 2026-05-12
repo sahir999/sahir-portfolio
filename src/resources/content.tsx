@@ -79,7 +79,7 @@ const about: About = {
   },
   calendar: {
     display: true,
-    link: "https://cal.com",
+    link: "https://cal.com/sk-sahir-box",
   },
   intro: {
     display: true,
@@ -98,7 +98,7 @@ const about: About = {
     experiences: [
       {
         company: "Web Spiders (India) Pvt. Ltd.",
-        timeframe: "April 2024 – Present",
+        timeframe: "April 2025 – Present",
         role: "Software Engineer",
         achievements: [
           <>Developed 6+ scalable web applications serving 10,000+ users.</>,

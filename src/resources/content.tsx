@@ -59,7 +59,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Sahir, a React Native developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
+      I'm Sahir, a React Native developer with 1.9+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
     </>
   ),
 };
@@ -85,7 +85,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        React Native developer with 1.7+ years of experience building and maintaining cross-platform Android and iOS applications.
+        React Native developer with 1.9+ years of experience building and maintaining cross-platform Android and iOS applications.
         Skilled in React Native, React.js, Next.js, TypeScript, Redux Toolkit, Firebase and REST API integration, with experience in
         AI-enabled event features, real-time networking, offline data synchronization and mobile performance optimization.
       </>

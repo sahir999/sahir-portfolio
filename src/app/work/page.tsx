@@ -1,5 +1,5 @@
-import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { Meta, Schema } from "@once-ui-system/core";
+import { baseURL, person, work } from "@/resources";
 import { WorkProjects } from "@/components/work/WorkProjects";
 
 export async function generateMetadata() {
@@ -14,7 +14,7 @@ export async function generateMetadata() {
 
 export default function Work() {
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <div className="pf-container">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -24,14 +24,19 @@ export default function Work() {
         image={`/api/og/generate?title=${encodeURIComponent(work.title)}`}
         author={{
           name: person.name,
-          url: `${baseURL}${about.path}`,
+          url: `${baseURL}/`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {work.title}
-      </Heading>
+      <div className="pf-section-head">
+        <span className="pf-eyebrow">Projects</span>
+        <h1 className="pf-h2">Things I&apos;ve built.</h1>
+        <p className="pf-lead">
+          Mobile apps and web platforms, from event apps used by tens of thousands of attendees to
+          AI-powered products.
+        </p>
+      </div>
       <WorkProjects />
-    </Column>
+    </div>
   );
 }

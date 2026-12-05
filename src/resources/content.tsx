@@ -5,8 +5,8 @@ const person: Person = {
   firstName: "Sahir",
   lastName: "Box",
   name: `Sk Sahir Box`,
-  role: "Frontend Software Engineer",
-  avatar: "/images/avatar.jpeg",
+  role: "React Native Developer",
+  avatar: "/images/sahir.jpg",
   email: "sksahirbox4@gmail.com",
   location: "Asia/Kolkata",
   languages: ["English", "Bengali", "Hindi"],
@@ -49,9 +49,9 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `Sahir's Portfolio`,
-  description: `Frontend Software Engineer specializing in React.js, Next.js, and scalable web applications`,
-  headline: <>Building scalable and modern web applications</>,
+  title: `Sk Sahir Box – React Native Developer`,
+  description: `React Native developer building cross-platform Android and iOS apps with TypeScript, Redux Toolkit and Firebase. Real-time chat, offline sync and AI-powered event features.`,
+  headline: <>Real-time mobile apps for events of 100,000 people</>,
   featured: {
     display: false,
     title: undefined,
@@ -59,8 +59,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Sahir, a Frontend Software Engineer with 1+ years of experience building scalable web applications using <strong>React.js</strong>, <strong>Next.js</strong>, and <strong>TypeScript</strong>.
-      <br /> I focus on performance, clean architecture, and great user experience.
+      I'm Sahir, a React Native developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
     </>
   ),
 };
@@ -86,9 +85,9 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Frontend Software Engineer with 1+ years of experience developing responsive and scalable web applications.
-        Experienced in React.js, Next.js, and modern JavaScript ecosystem with strong focus on performance,
-        reusable components, and clean architecture.
+        React Native developer with 1.7+ years of experience building and maintaining cross-platform Android and iOS applications.
+        Skilled in React Native, React.js, Next.js, TypeScript, Redux Toolkit, Firebase and REST API integration, with experience in
+        AI-enabled event features, real-time networking, offline data synchronization and mobile performance optimization.
       </>
     ),
   },
@@ -98,13 +97,16 @@ const about: About = {
     experiences: [
       {
         company: "Web Spiders (India) Pvt. Ltd.",
-        timeframe: "April 2025 – Present",
-        role: "Software Engineer",
+        timeframe: "Apr 2025 – Present",
+        role: "Application Developer",
         achievements: [
-          <>Developed 6+ scalable web applications serving 10,000+ users.</>,
-          <>Built reusable component architecture reducing development time by 30%.</>,
-          <>Integrated REST APIs and optimized state management using Zustand.</>,
-          <>Collaborated with cross-functional teams to deliver features on time.</>,
+          <>Develop cross-platform mobile apps with React Native and TypeScript for Android and iOS.</>,
+          <>Build reusable components and scalable modules with React Hooks, Redux Toolkit and React Navigation.</>,
+          <>Integrate REST APIs with Axios, including auth interceptors, token refresh and request retries.</>,
+          <>Implement Firebase Authentication, Firestore, Cloud Messaging, Analytics and Crashlytics.</>,
+          <>Ship real-time features: 1:1 chat, push notifications, social interactions and attendee networking.</>,
+          <>Implement offline caching, version-based synchronization and optimized loading.</>,
+          <>Manage Android/iOS builds, signing, keystores, provisioning profiles and releases.</>,
         ],
         images: [],
       },
@@ -125,24 +127,24 @@ const about: About = {
     title: "Technical Skills",
     skills: [
       {
-        title: "Frontend Development",
-        description: <>Building responsive and scalable UI using modern frameworks.</>,
+        title: "Mobile & Frontend",
+        description: <>Cross-platform apps for Android and iOS.</>,
         tags: [
+          { name: "React Native", icon: "react" },
           { name: "React.js", icon: "react" },
           { name: "Next.js", icon: "nextjs" },
           { name: "TypeScript", icon: "typescript" },
-          { name: "JavaScript", icon: "javascript" },
         ],
         images: [],
       },
       {
-        title: "State Management & APIs",
-        description: <>Efficient state handling and API integration.</>,
+        title: "State, APIs & Cloud",
+        description: <>State management, networking and Firebase services.</>,
         tags: [
+          { name: "Redux Toolkit", icon: "redux" },
           { name: "Zustand", icon: "zustand" },
-          { name: "Redux", icon: "redux" },
-          { name: "TanStack Query", icon: "reactquery" },
           { name: "REST APIs", icon: "api" },
+          { name: "Firebase", icon: "firebase" },
         ],
         images: [],
       },
@@ -154,7 +156,7 @@ const work: Work = {
   path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
+  description: `Mobile and web projects by ${person.name}`,
 };
 
 export { person, social, newsletter, home, about, work };

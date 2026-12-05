@@ -174,7 +174,6 @@ export type OnceUIConfig = {
   routes: RoutesConfig;
   protectedRoutes: ProtectedRoutesConfig;
   baseURL: string;
-  fonts: FontsConfig;
   style: StyleConfig;
   schema: SchemaConfig;
   sameAs: SameAsConfig;

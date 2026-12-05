@@ -1,21 +1,23 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Meta, Schema } from "@once-ui-system/core";
+import { baseURL, home, person } from "@/resources";
 import {
-  Avatar,
-  Button,
-  Column,
-  Heading,
-  Icon,
-  IconButton,
-  Media,
-  Tag,
-  Text,
-  Meta,
-  Schema,
-  Row,
-} from "@once-ui-system/core";
-import { baseURL, home, about, person, social } from "@/resources";
-import TableOfContents from "@/components/about/TableOfContents";
-import styles from "@/components/about/about.module.scss";
-import React from "react";
+  profile,
+  stats,
+  heroChips,
+  techMarquee,
+  experience,
+  skills,
+  featuredProject,
+  otherProjects,
+  education,
+  socials,
+} from "@/resources/portfolio";
+import { PfIcon } from "@/components/portfolio/PfIcon";
+import { Reveal } from "@/components/portfolio/Reveal";
+import { CountUp } from "@/components/portfolio/CountUp";
+import { SpotlightCard } from "@/components/portfolio/SpotlightCard";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -28,315 +30,351 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.work.title,
-      display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-  ];
   return (
-    <Column maxWidth="m">
+    <>
       <Schema
         as="webPage"
         baseURL={baseURL}
         title={home.title}
         description={home.description}
         path="/"
-        image={`/api/og/generate?title=${encodeURIComponent(home.title)}`}
+        image={home.image}
         author={{
           name: person.name,
           url: `${baseURL}/`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <Row fillWidth s={{ direction: "column"}} horizontal="center">
-        {about.avatar.display && (
-          <Column
-            className={styles.avatar}
-            top="64"
-            fitHeight
-            position="sticky"
-            s={{ position: "relative", style: { top: "auto" } }}
-            xs={{ style: { top: "auto" } }}
-            minWidth="160"
-            paddingX="l"
-            paddingBottom="xl"
-            gap="m"
-            flex={3}
-            horizontal="center"
-          >
-            <Avatar src={person.avatar} size="xl" />
-            <Row gap="8" vertical="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
-            </Row>
-            {person.languages && person.languages.length > 0 && (
-              <Row wrap gap="8">
-                {person.languages.map((language, index) => (
-                  <Tag key={index} size="l">
-                    {language}
-                  </Tag>
-                ))}
-              </Row>
-            )}
-          </Column>
-        )}
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
-          <Column
-            id={about.intro.title}
-            fillWidth
-            minHeight="160"
-            vertical="center"
-            marginBottom="32"
-          >
-            {about.calendar.display && (
-              <Row
-                fitWidth
-                border="brand-alpha-medium"
-                background="brand-alpha-weak"
-                radius="full"
-                padding="4"
-                gap="8"
-                marginBottom="m"
-                vertical="center"
-                className={styles.blockAlign}
-                style={{
-                  backdropFilter: "blur(var(--static-space-1))",
-                }}
-              >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Row paddingX="8">Schedule a call</Row>
-                <IconButton
-                  href={about.calendar.link}
-                  data-border="rounded"
-                  variant="secondary"
-                  icon="chevronRight"
-                />
-              </Row>
-            )}
-            <Heading className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
-            </Heading>
-            <Text
-              className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
-            >
-              {person.role}
-            </Text>
-            {social.length > 0 && (
-              <Row
-                className={styles.blockAlign}
-                paddingTop="20"
-                paddingBottom="8"
-                gap="8"
-                wrap
-                horizontal="center"
-                fitWidth
-                data-border="rounded"
-              >
-                {social
-                      .filter((item) => item.essential)
-                      .map(
-                  (item) =>
-                    item.link && (
-                      <React.Fragment key={item.name}>
-                        <Row s={{ hide: true }}>
-                          <Button
-                            key={item.name}
-                            href={item.link}
-                            prefixIcon={item.icon}
-                            label={item.name}
-                            size="s"
-                            weight="default"
-                            variant="secondary"
-                          />
-                        </Row>
-                        <Row hide s={{ hide: false }}>
-                          <IconButton
-                            size="l"
-                            key={`${item.name}-icon`}
-                            href={item.link}
-                            icon={item.icon}
-                            variant="secondary"
-                          />
-                        </Row>
-                      </React.Fragment>
-                    ),
-                )}
-              </Row>
-            )}
-          </Column>
 
-          {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              {about.intro.description}
-            </Column>
-          )}
-
-          {about.work.display && (
-            <>
-              <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
-                {about.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
+      {/* ───────────── Hero ───────────── */}
+      <section className="pf-hero" id="top">
+        <div className="pf-container pf-hero-grid">
+          <div>
+            <Reveal>
+              <span className="pf-pill">
+                <PfIcon name="pin" size={16} /> {profile.location}
+              </span>
+            </Reveal>
+            <Reveal delay={80}>
+              <h1>
+                <span>{profile.headline[0]}</span>
+                <span className="pf-grad-text">{profile.headline[1]}</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={160}>
+              <p className="pf-role">
+                {profile.name} <em>· {profile.role}, {profile.roleDetail}</em>
+              </p>
+              <p className="pf-summary">{profile.summary}</p>
+            </Reveal>
+            <Reveal delay={240}>
+              <div className="pf-cta">
+                <Link href="/#projects" className="pf-btn pf-btn-primary">
+                  View my work <PfIcon name="arrowRight" size={18} />
+                </Link>
+                <a href={profile.cv} download className="pf-btn">
+                  <PfIcon name="download" size={18} /> Download CV
+                </a>
+                <a href={profile.calendar} target="_blank" rel="noopener noreferrer" className="pf-btn">
+                  <PfIcon name="calendar" size={18} /> Schedule a call
+                </a>
+              </div>
+              <div className="pf-social">
+                {socials.map((s) => (
+                  <a key={s.name} href={s.href} aria-label={s.name} title={s.name} target="_blank" rel="noopener noreferrer">
+                    <PfIcon name={s.icon} size={20} />
+                  </a>
                 ))}
-              </Column>
-            </>
-          )}
+              </div>
+            </Reveal>
+          </div>
 
-          {about.studies.display && (
-            <>
-              <Heading as="h2" id={about.studies.title} variant="display-strong-s" marginBottom="m">
-                {about.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
+          <Reveal delay={200} className="pf-hero-photo">
+            <div className="pf-portrait-wrap">
+              <div className="pf-portrait-glow" />
+              <div className="pf-portrait">
+                <div className="pf-portrait-inner">
+                  <Image
+                    src={profile.photo}
+                    alt={`Portrait of ${profile.name}`}
+                    fill
+                    priority
+                    sizes="(max-width: 980px) 320px, 440px"
+                  />
+                </div>
+              </div>
+              {heroChips.map((c, i) => (
+                <div key={c.text} className={`pf-float f${i + 1}`}>
+                  <span className="ico">
+                    <PfIcon name={c.icon} size={15} />
+                  </span>
+                  {c.text}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
 
-          {about.technical.display && (
-            <>
-              <Heading
-                as="h2"
-                id={about.technical.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {about.technical.title}
-              </Heading>
-              <Column fillWidth gap="l">
-                {about.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
-                    <Text id={skill.title} variant="heading-strong-l">
-                      {skill.title}
-                    </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
-                    </Text>
-                    {skill.tags && skill.tags.length > 0 && (
-                      <Row wrap gap="8" paddingTop="8">
-                        {skill.tags.map((tag, tagIndex) => (
-                          <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
-                            {tag.name}
-                          </Tag>
-                        ))}
-                      </Row>
-                    )}
-                    {skill.images && skill.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" gap="12" wrap>
-                        {skill.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
+        <div className="pf-container">
+          <Reveal delay={120} className="pf-card pf-stats" as="div">
+            {stats.map((s) => (
+              <div className="pf-stat" key={s.label}>
+                <div className="n">
+                  <CountUp
+                    value={s.value}
+                    decimals={s.decimals}
+                    prefix={s.prefix}
+                    suffix={s.suffix}
+                  />
+                </div>
+                <div className="l">{s.label}</div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+
+        <div className="pf-marquee" aria-label="Technologies I work with">
+          <div className="pf-marquee-track">
+            {[...techMarquee, ...techMarquee].map((t, i) => (
+              <span className="pf-chip" key={`${t.name}-${i}`} aria-hidden={i >= techMarquee.length}>
+                <PfIcon name={t.icon} size={18} /> {t.name}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── About ───────────── */}
+      <section className="pf-section" id="about">
+        <div className="pf-container pf-about-grid">
+          <Reveal className="pf-about-copy">
+            <span className="pf-eyebrow">About</span>
+            <h2 className="pf-h2">
+              Cross-platform apps, built for <span className="pf-grad-text">real-time scale</span>.
+            </h2>
+            <p>
+              I build and maintain React Native apps for Android and iOS, from reusable component
+              architecture and API layers to push notifications, offline sync and store releases.
+              Most of my work is on enterprise event apps, where thousands of people open the same
+              app at the same moment and everything has to feel instant.
+            </p>
+            <p>
+              I care about the details that make an app feel solid: fast loading, resilient
+              networking with token refresh and retries, and data that stays fresh without the user
+              pulling to refresh.
+            </p>
+            <div className="pf-facts">
+              <div className="pf-fact">
+                <PfIcon name="pin" size={20} /> {profile.location}
+              </div>
+              <div className="pf-fact">
+                <PfIcon name="language" size={20} /> {profile.languages.join(" · ")}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <div className="pf-edu-label">Education &amp; training</div>
+            <div className="pf-edu">
+              {education.map((e) => (
+                <SpotlightCard className="pf-edu-card" key={e.title}>
+                  <span className="ico">
+                    <PfIcon name={e.icon} size={22} />
+                  </span>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <div className="place">{e.place}</div>
+                    <div className="meta">{e.meta}</div>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───────────── Experience ───────────── */}
+      <section className="pf-section" id="experience">
+        <div className="pf-container">
+          <Reveal className="pf-section-head">
+            <span className="pf-eyebrow">Experience</span>
+            <h2 className="pf-h2">Where I&apos;ve been building.</h2>
+          </Reveal>
+          <div className="pf-timeline">
+            {experience.map((job) => (
+              <Reveal key={job.company} className="pf-job">
+                <SpotlightCard className="pf-job-card">
+                  <div className="pf-job-top">
+                    <div>
+                      <h3>{job.role}</h3>
+                      <div className="co">{job.company}</div>
+                    </div>
+                    <div className="when">
+                      <strong>{job.period}</strong>
+                      <span>{job.location}</span>
+                    </div>
+                  </div>
+                  <ul className="pf-points">
+                    {job.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  <div className="pf-tags">
+                    {job.tags.map((t) => (
+                      <span className="pf-chip" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Projects ───────────── */}
+      <section className="pf-section" id="projects">
+        <div className="pf-container">
+          <Reveal className="pf-section-head">
+            <span className="pf-eyebrow">Selected work</span>
+            <h2 className="pf-h2">Projects I&apos;m proud of.</h2>
+          </Reveal>
+
+          <Reveal>
+            <SpotlightCard className="pf-featured">
+              <div className="pf-featured-head">
+                <div>
+                  <span className="pf-badge">
+                    <PfIcon name="sparkles" size={14} /> Featured
+                  </span>
+                  <h3>{featuredProject.name}</h3>
+                  <div className="kind">{featuredProject.kind}</div>
+                </div>
+              </div>
+              <p className="sum">{featuredProject.summary}</p>
+
+              <div className="pf-feature-grid">
+                {featuredProject.features.map((f) => (
+                  <div className="pf-feature" key={f.title}>
+                    <span className="ico">
+                      <PfIcon name={f.icon} size={20} />
+                    </span>
+                    <h4>{f.title}</h4>
+                    <p>{f.text}</p>
+                  </div>
                 ))}
-              </Column>
-            </>
-          )}
-        </Column>
-      </Row>
-    </Column>
+              </div>
+
+              <div className="pf-stack">{featuredProject.stack}</div>
+              <div className="pf-featured-foot">
+                <Link href={featuredProject.caseStudy} className="pf-btn pf-btn-primary pf-btn-sm">
+                  Read case study <PfIcon name="arrowRight" size={16} />
+                </Link>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <div className="pf-proj-grid">
+            {otherProjects.map((p, i) => (
+              <Reveal key={p.title} delay={i * 100}>
+                <SpotlightCard href={p.href} className="pf-proj">
+                  <div className="pf-proj-top">
+                    <span className="year">{p.year}</span>
+                    <span className="arrow">
+                      <PfIcon name="arrowUpRight" size={18} />
+                    </span>
+                  </div>
+                  <h3>{p.title}</h3>
+                  <div className="kind">{p.kind}</div>
+                  <p>{p.summary}</p>
+                  <div className="pf-tags">
+                    {p.tags.map((t) => (
+                      <span className="pf-chip" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Skills ───────────── */}
+      <section className="pf-section" id="skills">
+        <div className="pf-container">
+          <Reveal className="pf-section-head">
+            <span className="pf-eyebrow">Skills</span>
+            <h2 className="pf-h2">The toolbox.</h2>
+            <p className="pf-lead">
+              Languages, frameworks and platforms I use day to day to ship and maintain production
+              apps.
+            </p>
+          </Reveal>
+          <div className="pf-bento">
+            {skills.map((s, i) => (
+              <Reveal key={s.title} delay={(i % 4) * 70} className={s.wide ? "wide" : ""}>
+                <SpotlightCard className={`pf-skill ${s.wide ? "wide" : ""}`} style={{ height: "100%" }}>
+                  <div className="head">
+                    <span className="ico">
+                      <PfIcon name={s.icon} size={19} />
+                    </span>
+                    <h3>{s.title}</h3>
+                  </div>
+                  <div className="pf-tags">
+                    {s.items.map((t) => (
+                      <span className="pf-chip" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Contact ───────────── */}
+      <section className="pf-section" id="contact">
+        <div className="pf-container">
+          <Reveal>
+            <SpotlightCard className="pf-contact">
+              <span className="pf-eyebrow">Contact</span>
+              <h2>
+                Let&apos;s build something <span className="pf-grad-text">great together</span>.
+              </h2>
+              <p>
+                Open to React Native and mobile opportunities. Tell me about your app, or book a
+                quick call.
+              </p>
+              <div className="pf-cta">
+                <a href={`mailto:${profile.email}`} className="pf-btn pf-btn-primary">
+                  <PfIcon name="email" size={18} /> Say hello
+                </a>
+                <a href={profile.calendar} target="_blank" rel="noopener noreferrer" className="pf-btn">
+                  <PfIcon name="calendar" size={18} /> Schedule a call
+                </a>
+                <a href={profile.cv} download className="pf-btn">
+                  <PfIcon name="download" size={18} /> Download CV
+                </a>
+              </div>
+              <a className="pf-email" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+              <div className="pf-social">
+                {socials.map((s) => (
+                  <a key={s.name} href={s.href} aria-label={s.name} title={s.name} target="_blank" rel="noopener noreferrer">
+                    <PfIcon name={s.icon} size={20} />
+                  </a>
+                ))}
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

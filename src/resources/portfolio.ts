@@ -28,7 +28,7 @@ export const stats = [
 
 export const heroChips = [
   { icon: "react", text: "React Native" },
-  { icon: "sparkles", text: "AI event copilot" },
+  { icon: "sparkles", text: "Event Builder" },
   { icon: "users", text: "100K attendees" },
 ];
 

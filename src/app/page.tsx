@@ -174,23 +174,27 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <Reveal delay={120}>
-            <div className="pf-edu-label">Education &amp; training</div>
+          <div>
+            <Reveal delay={120}>
+              <div className="pf-edu-label">Education &amp; training</div>
+            </Reveal>
             <div className="pf-edu">
-              {education.map((e) => (
-                <SpotlightCard className="pf-edu-card" key={e.title}>
-                  <span className="ico">
-                    <PfIcon name={e.icon} size={22} />
-                  </span>
-                  <div>
-                    <h3>{e.title}</h3>
-                    <div className="place">{e.place}</div>
-                    <div className="meta">{e.meta}</div>
-                  </div>
-                </SpotlightCard>
+              {education.map((e, i) => (
+                <Reveal key={e.title} delay={i * 100}>
+                  <SpotlightCard className="pf-edu-card">
+                    <span className="ico">
+                      <PfIcon name={e.icon} size={22} />
+                    </span>
+                    <div>
+                      <h3>{e.title}</h3>
+                      <div className="place">{e.place}</div>
+                      <div className="meta">{e.meta}</div>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -202,8 +206,8 @@ export default function Home() {
             <h2 className="pf-h2">Where I&apos;ve been building.</h2>
           </Reveal>
           <div className="pf-timeline">
-            {experience.map((job) => (
-              <Reveal key={job.company} className="pf-job">
+            {experience.map((job, i) => (
+              <Reveal key={job.company} delay={i * 100} className="pf-job">
                 <SpotlightCard className="pf-job-card">
                   <div className="pf-job-top">
                     <div>

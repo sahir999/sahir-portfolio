@@ -6,7 +6,7 @@
 export const profile = {
   name: "Sk Sahir Box",
   shortName: "Sahir Box",
-  role: "React Native Developer",
+  role: "Application Developer",
   roleDetail: "Android & iOS",
   location: "Kolkata, West Bengal, India",
   email: "sksahirbox4@gmail.com",
@@ -28,7 +28,7 @@ export const stats = [
 
 export const heroChips = [
   { icon: "react", text: "React Native" },
-  { icon: "bolt", text: "~800 ms sync" },
+  { icon: "sparkles", text: "AI event copilot" },
   { icon: "users", text: "100K attendees" },
 ];
 

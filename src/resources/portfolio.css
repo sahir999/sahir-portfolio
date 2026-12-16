@@ -532,7 +532,7 @@ body {
   color: #fff;
 }
 .pf-float.f1 { top: 9%; left: -9%; }
-.pf-float.f2 { top: 46%; right: -8%; animation-delay: -2s; }
+.pf-float.f2 { top: 54%; right: -8%; animation-delay: -2s; }
 .pf-float.f3 { bottom: 7%; left: -6%; animation-delay: -4s; }
 @keyframes pf-float {
   0%, 100% { transform: translateY(0); }

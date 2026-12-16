@@ -16,6 +16,7 @@ export async function generateMetadata() {
     baseURL: baseURL,
     path: home.path,
     image: home.image,
+    alternates: [{ hrefLang: "x-default", href: new URL(home.path, baseURL).toString() }],
   });
 }
 

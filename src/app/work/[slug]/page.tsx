@@ -49,6 +49,12 @@ export async function generateMetadata({
     baseURL: baseURL,
     image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
     path: `${work.path}/${post.slug}`,
+    alternates: [
+      {
+        hrefLang: "x-default",
+        href: new URL(`${work.path}/${post.slug}`, baseURL).toString(),
+      },
+    ],
   });
 }
 

@@ -9,6 +9,7 @@ export async function generateMetadata() {
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
     path: work.path,
+    alternates: [{ hrefLang: "x-default", href: new URL(work.path, baseURL).toString() }],
   });
 }
 

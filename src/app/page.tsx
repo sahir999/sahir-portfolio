@@ -1,12 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Meta, Schema } from "@once-ui-system/core";
 import { baseURL, home, person } from "@/resources";
 import {
   profile,
   stats,
-  heroChips,
-  techMarquee,
   experience,
   skills,
   featuredProject,
@@ -15,6 +12,8 @@ import {
   socials,
 } from "@/resources/portfolio";
 import { PfIcon } from "@/components/portfolio/PfIcon";
+import { HeroPhone } from "@/components/portfolio/HeroPhone";
+import { TechMarquee } from "@/components/portfolio/TechMarquee";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { CountUp } from "@/components/portfolio/CountUp";
 import { SpotlightCard } from "@/components/portfolio/SpotlightCard";
@@ -71,12 +70,12 @@ export default function Home() {
             <Reveal delay={240}>
               <div className="pf-cta">
                 <Link href="/#projects" className="pf-btn pf-btn-primary">
-                  View my work <PfIcon name="arrowRight" size={18} />
+                  View Projects <PfIcon name="arrowRight" size={18} />
                 </Link>
                 <a href={profile.cv} download className="pf-btn">
-                  <PfIcon name="download" size={18} /> Download CV
+                  <PfIcon name="download" size={18} /> Download Resume
                 </a>
-                <a href={profile.calendar} target="_blank" rel="noopener noreferrer" className="pf-btn">
+                <a href={profile.calendar} target="_blank" rel="noopener noreferrer" className="pf-hero-calendar">
                   <PfIcon name="calendar" size={18} /> Schedule a call
                 </a>
               </div>
@@ -90,28 +89,10 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <Reveal delay={200} className="pf-hero-photo">
-            <div className="pf-portrait-wrap">
-              <div className="pf-portrait-glow" />
-              <div className="pf-portrait">
-                <div className="pf-portrait-inner">
-                  <Image
-                    src={profile.photo}
-                    alt={`Portrait of ${profile.name}`}
-                    fill
-                    priority
-                    sizes="(max-width: 980px) 320px, 440px"
-                  />
-                </div>
-              </div>
-              {heroChips.map((c, i) => (
-                <div key={c.text} className={`pf-float f${i + 1}`}>
-                  <span className="ico">
-                    <PfIcon name={c.icon} size={15} />
-                  </span>
-                  {c.text}
-                </div>
-              ))}
+          <Reveal delay={200} className="pf-hero-phone">
+            <div className="pf-phone-stage">
+              <div className="pf-phone-glow" />
+              <HeroPhone />
             </div>
           </Reveal>
         </div>
@@ -134,15 +115,7 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="pf-marquee" aria-label="Technologies I work with">
-          <div className="pf-marquee-track">
-            {[...techMarquee, ...techMarquee].map((t, i) => (
-              <span className="pf-chip" key={`${t.name}-${i}`} aria-hidden={i >= techMarquee.length}>
-                <PfIcon name={t.icon} size={18} /> {t.name}
-              </span>
-            ))}
-          </div>
-        </div>
+        <TechMarquee />
       </section>
 
       {/* ───────────── About ───────────── */}
@@ -363,7 +336,7 @@ export default function Home() {
                   <PfIcon name="calendar" size={18} /> Schedule a call
                 </a>
                 <a href={profile.cv} download className="pf-btn">
-                  <PfIcon name="download" size={18} /> Download CV
+                  <PfIcon name="download" size={18} /> Download Resume
                 </a>
               </div>
               <a className="pf-email" href={`mailto:${profile.email}`}>

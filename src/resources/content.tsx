@@ -5,7 +5,7 @@ const person: Person = {
   firstName: "Sahir",
   lastName: "Box",
   name: `Sk Sahir Box`,
-  role: "Application Developer",
+  role: "React Native Developer",
   avatar: "/images/sahir.jpg",
   email: "sksahirbox4@gmail.com",
   location: "Asia/Kolkata",
@@ -49,8 +49,8 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `Sk Sahir Box – Application Developer`,
-  description: `Application Developer specializing in React Native and cross-platform Android and iOS apps, using TypeScript, Redux Toolkit and Firebase. Experienced in real-time chat, offline sync and AI-powered event features.`,
+  title: `Sk Sahir Box – React Native Developer`,
+  description: `React Native developer specializing in cross-platform Android and iOS apps, using TypeScript, Redux Toolkit and Firebase. Experienced in real-time chat, offline sync and AI-powered event features.`,
   headline: <>Real-time mobile apps for events of 100,000 people</>,
   featured: {
     display: false,
@@ -59,7 +59,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Sahir, a React Native developer with 1.9+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
+      I'm Sahir, a React Native developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
     </>
   ),
 };

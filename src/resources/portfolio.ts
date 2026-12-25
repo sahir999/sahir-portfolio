@@ -6,7 +6,7 @@
 export const profile = {
   name: "Sk Sahir Box",
   shortName: "Sahir Box",
-  role: "Application Developer",
+  role: "React Native Developer",
   roleDetail: "Android & iOS",
   location: "Kolkata, West Bengal, India",
   email: "sksahirbox4@gmail.com",
@@ -15,7 +15,7 @@ export const profile = {
   photo: "/images/sahir.jpg",
   headline: ["Real-time mobile apps", "for events of 100,000 people."],
   summary:
-    "React Native developer with 1.9+ years of experience building and maintaining cross-platform Android and iOS apps. I work across React Native, React.js, Next.js, TypeScript, Redux Toolkit, Firebase and REST integrations, with a focus on AI-enabled event features, real-time networking, offline sync and performance.",
+    "React Native developer building Android and iOS apps with TypeScript and Firebase, focused on real-time event features, offline sync and performance.",
   languages: ["English", "Bengali", "Hindi"],
 };
 

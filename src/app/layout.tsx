@@ -3,6 +3,7 @@ import "@once-ui-system/core/css/tokens.css";
 import "@/resources/custom.css";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "@/resources/portfolio.css";
 
 import { Flex, Meta } from "@once-ui-system/core";

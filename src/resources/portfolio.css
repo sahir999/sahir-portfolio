@@ -334,6 +334,14 @@ body {
   font: 700 1.05rem/1 var(--font-heading);
   letter-spacing: -0.01em;
 }
+.pf-logo-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+[data-theme="dark"] .pf-logo-mark { background: #F8F8F5; }
 .pf-links {
   display: flex;
   gap: 8px;

@@ -3,23 +3,13 @@ import { getPosts } from "@/utils/utils";
 import {
   Meta,
   Schema,
-  AvatarGroup,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  Media,
-  Text,
-  SmartLink,
-  Row,
-  Avatar,
-  Line,
 } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
+import Link from "next/link";
+import { PfIcon } from "@/components/portfolio/PfIcon";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -74,13 +64,17 @@ export default async function Project({
     notFound();
   }
 
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+  const projectLink =
+    typeof post.metadata.link === "string" &&
+    post.metadata.link.startsWith("https://") &&
+    !post.metadata.link.includes("example.com")
+      ? post.metadata.link
+      : undefined;
+  const projectMark = post.metadata.title.split(" — ")[0];
+  const projectRole = post.metadata.team?.[0]?.role;
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
+    <section className="pf-case-study">
       <Schema
         as="blogPosting"
         baseURL={baseURL}
@@ -98,36 +92,81 @@ export default async function Project({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column maxWidth="s" gap="16" horizontal="center" align="center">
-        <SmartLink href="/work">
-          <Text variant="label-strong-m">Projects</Text>
-        </SmartLink>
-        <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-        </Text>
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
-      </Column>
-      <Row marginBottom="32" horizontal="center">
-        <Row gap="16" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="s" />}
-          <Text variant="label-default-m" onBackground="brand-weak">
-            {post.metadata.team?.map((member, idx) => (
-              <span key={idx}>
-                {idx > 0 && (
-                  <Text as="span" onBackground="neutral-weak">
-                    ,{" "}
-                  </Text>
-                )}
-                <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
-              </span>
-            ))}
-          </Text>
-        </Row>
-      </Row>
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
+      <div className="pf-case-breadcrumb">
+        <Link href="/work" className="pf-case-back">
+          <PfIcon name="arrowRight" size={16} /> All projects
+        </Link>
+        <span>PROJECT CASE STUDY</span>
+      </div>
+
+      <header className="pf-case-hero">
+        <div className="pf-case-intro">
+          <span className="pf-eyebrow">Project case study</span>
+          <h1>{post.metadata.title}</h1>
+          <p>{post.metadata.summary}</p>
+          <div className="pf-case-actions">
+            {projectLink && (
+              <a href={projectLink} target="_blank" rel="noopener noreferrer" className="pf-btn pf-btn-primary">
+                Visit project <PfIcon name="arrowUpRight" size={17} />
+              </a>
+            )}
+            {post.metadata.team?.[0]?.linkedIn && (
+              <a
+                href={post.metadata.team[0].linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pf-case-profile-link"
+              >
+                {post.metadata.team[0].name} on LinkedIn <PfIcon name="arrowUpRight" size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="pf-case-art" aria-hidden="true">
+          <span className="pf-case-art-label">PROJECT SNAPSHOT</span>
+          <strong>{projectMark}</strong>
+          <span className="pf-case-art-orbit pf-case-art-orbit-one" />
+          <span className="pf-case-art-orbit pf-case-art-orbit-two" />
+          <span className="pf-case-art-footer">{projectRole || "Project case study"}</span>
+        </div>
+      </header>
+
+      <div className="pf-case-facts">
+        <div>
+          <span>MY ROLE</span>
+          <strong>{projectRole || "Project contributor"}</strong>
+        </div>
+        <div>
+          <span>PUBLISHED</span>
+          <strong>{formatDate(post.metadata.publishedAt)}</strong>
+        </div>
+        <div>
+          <span>CONTRIBUTOR</span>
+          {post.metadata.team?.[0]?.linkedIn ? (
+            <a href={post.metadata.team[0].linkedIn} target="_blank" rel="noopener noreferrer">
+              {post.metadata.team[0].name} <PfIcon name="arrowUpRight" size={14} />
+            </a>
+          ) : (
+            <strong>{post.metadata.team?.[0]?.name || person.name}</strong>
+          )}
+        </div>
+      </div>
+
+      <article className="pf-case-article">
+        <div className="pf-case-article-label">
+          <span>THE WORK</span>
+          <span>DETAILS &amp; CONTRIBUTIONS</span>
+        </div>
         <CustomMDX source={post.content} />
-      </Column>
+      </article>
+
+      <footer className="pf-case-footer">
+        <p>Want to explore another project?</p>
+        <Link href="/work" className="pf-case-back-link">
+          Browse all projects <PfIcon name="arrowRight" size={16} />
+        </Link>
+      </footer>
       <ScrollToHash />
-    </Column>
+    </section>
   );
 }

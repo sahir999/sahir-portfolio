@@ -147,6 +147,7 @@ export const skills = [
 
 export const featuredProject = {
   name: "e2m.live",
+  year: "2026",
   kind: "Enterprise event app platform",
   stack: "React Native · TypeScript · Android & iOS · Firebase · Redux Toolkit",
   summary:

@@ -7,7 +7,7 @@ const projects = [
   {
     title: featuredProject.name,
     kind: featuredProject.kind,
-    year: "2025",
+    year: featuredProject.year,
     summary: featuredProject.summary,
     tags: ["React Native", "TypeScript", "Firebase", "Redux Toolkit"],
     href: featuredProject.caseStudy,

@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Sk Sahir Box",
-  shortName: "Sahir Box",
+  shortName: "Sk Sahir Box",
   role: "React Native Developer",
   roleDetail: "Android & iOS",
   location: "Kolkata, West Bengal, India",

@@ -30,8 +30,28 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  const personStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${baseURL}/#person`,
+    name: person.name,
+    url: baseURL,
+    image: `${baseURL}${profile.photo}`,
+    jobTitle: profile.role,
+    description: home.description,
+    sameAs: socials
+      .filter((social) => social.href.startsWith("https://"))
+      .map((social) => social.href),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <Schema
         as="webPage"
         baseURL={baseURL}

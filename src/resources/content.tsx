@@ -5,7 +5,7 @@ const person: Person = {
   firstName: "Sahir",
   lastName: "Box",
   name: `Sk Sahir Box`,
-  role: "React Native Developer",
+  role: "Application Developer",
   avatar: "/images/sahir.jpg",
   email: "sksahirbox4@gmail.com",
   location: "Asia/Kolkata",
@@ -49,8 +49,8 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `Sk Sahir Box – React Native Developer`,
-  description: `React Native developer specializing in cross-platform Android and iOS apps, using TypeScript, Redux Toolkit and Firebase. Experienced in real-time chat, offline sync and AI-powered event features.`,
+  title: `Sk Sahir Box – Application Developer`,
+  description: `Application developer specializing in cross-platform Android and iOS apps, using TypeScript, Redux Toolkit and Firebase. Experienced in real-time chat, offline sync and AI-powered event features.`,
   headline: <>Real-time mobile apps for events of 100,000 people</>,
   featured: {
     display: false,
@@ -59,7 +59,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Sahir, a React Native developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
+      I'm Sahir, a Application Developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
     </>
   ),
 };
@@ -85,7 +85,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        React Native developer with 1.9+ years of experience building and maintaining cross-platform Android and iOS applications.
+        Application Developer with 1.9+ years of experience building and maintaining cross-platform Android and iOS applications.
         Skilled in React Native, React.js, Next.js, TypeScript, Redux Toolkit, Firebase and REST API integration, with experience in
         AI-enabled event features, real-time networking, offline data synchronization and mobile performance optimization.
       </>

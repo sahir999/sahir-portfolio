@@ -20,7 +20,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: 1.7, decimals: 1, suffix: "+", label: "Years building mobile apps" },
+  { value: 1.8, decimals: 1, suffix: "+", label: "Years building mobile apps" },
   { value: 12, decimals: 0, suffix: "", label: "Event apps worked on" },
   { value: 100, decimals: 0, suffix: "K", label: "Attendees at the largest event" },
   { value: 800, decimals: 0, prefix: "~", suffix: " ms", label: "Push-triggered data sync" },

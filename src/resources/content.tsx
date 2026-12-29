@@ -59,7 +59,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Sahir, a Application Developer with 1.7+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
+      I'm Sahir, a Application Developer with 1.8+ years of experience building cross-platform Android and iOS apps with <strong>TypeScript</strong>, <strong>Redux Toolkit</strong> and <strong>Firebase</strong>.
     </>
   ),
 };

@@ -33,15 +33,6 @@ export function TechMarquee() {
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        className="pf-marquee-control"
-        aria-label={paused ? "Resume automatic technology scrolling" : "Pause automatic technology scrolling"}
-        aria-pressed={paused}
-        onClick={() => setPaused((current) => !current)}
-      >
-        {paused ? "PLAY" : "PAUSE"}
-      </button>
     </div>
   );
 }

@@ -67,15 +67,6 @@ export function HeroPhone() {
                 <div className="pf-phone-skills">
                   <div className="pf-phone-section-title">
                     <span className="pf-phone-section-label">MY TOOLKIT</span>
-                    <button
-                      type="button"
-                      className="pf-phone-skill-toggle"
-                      aria-label={skillsPaused ? "Resume automatic skill scrolling" : "Pause automatic skill scrolling"}
-                      aria-pressed={skillsPaused}
-                      onClick={() => setSkillsPaused((paused) => !paused)}
-                    >
-                      {skillsPaused ? "PLAY" : "PAUSE"}
-                    </button>
                   </div>
                   <div className={`pf-phone-tags${skillsPaused ? " is-paused" : " is-playing"}`}>
                     <div className="pf-phone-tags-track">
